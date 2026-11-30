@@ -1,7 +1,13 @@
-public class Producto {
-    String nombre;
-    double precio;
-    int stock;
+/**
+ * Clase Abstracta (Superclase): Producto
+ * Implementa la interfaz Inventariable y centraliza los atributos y metodos
+ * comunes a todos los productos. Al ser 'abstract', no puede instanciarse
+ * directamente y obliga a las subclases a implementar sus metodos abstractos.
+ */
+public abstract class Producto implements Inventariable {
+    protected String nombre;
+    protected double precio;
+    protected int stock;
 
     public Producto(String nombre, double precio, int stock) {
         this.nombre = nombre;
@@ -10,8 +16,8 @@ public class Producto {
     }
 
     public void vender(int cantidad) {
-        if (cantidad <= stock) {
-            stock = stock - cantidad;
+        if (cantidad <= stock && cantidad > 0) {
+            stock -= cantidad;
             System.out.println("Vendido: " + cantidad + " unidades de " + nombre);
         } else {
             System.out.println("No hay suficiente stock de " + nombre);
@@ -19,11 +25,21 @@ public class Producto {
     }
 
     public void reabastecer(int cantidad) {
-        stock = stock + cantidad;
-        System.out.println("Se agregaron " + cantidad + " unidades a " + nombre);
+        if (cantidad > 0) {
+            stock += cantidad;
+            System.out.println("Se agregaron " + cantidad + " unidades a " + nombre);
+        }
     }
 
+    @Override
+    public double calcularValorInventario() {
+        return calcularPrecioFinal() * stock;
+    }
+
+    public abstract String obtenerDetallesEspecificos();
+
     public void mostrarInfo() {
-        System.out.println("Producto: " + nombre + " | Precio: $" + precio + " | Stock: " + stock);
+        System.out.printf("[%s] %s | Base: $%.2f | Final c/Imp: $%.2f | Stock: %d | %s%n",
+                obtenerCategoria(), nombre, precio, calcularPrecioFinal(), stock, obtenerDetallesEspecificos());
     }
 }
