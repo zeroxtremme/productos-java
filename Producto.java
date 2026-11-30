@@ -1,9 +1,3 @@
-/**
- * Clase Abstracta (Superclase): Producto
- * Implementa la interfaz Inventariable y centraliza los atributos y metodos
- * comunes a todos los productos. Al ser 'abstract', no puede instanciarse
- * directamente y obliga a las subclases a implementar sus metodos abstractos.
- */
 public abstract class Producto implements Inventariable {
     protected String nombre;
     protected double precio;
@@ -20,14 +14,14 @@ public abstract class Producto implements Inventariable {
             stock -= cantidad;
             System.out.println("Vendido: " + cantidad + " unidades de " + nombre);
         } else {
-            System.out.println("No hay suficiente stock de " + nombre);
+            System.out.println("Stock insuficiente para vender " + nombre);
         }
     }
 
     public void reabastecer(int cantidad) {
         if (cantidad > 0) {
             stock += cantidad;
-            System.out.println("Se agregaron " + cantidad + " unidades a " + nombre);
+            System.out.println("Reabastecido: +" + cantidad + " unidades de " + nombre);
         }
     }
 

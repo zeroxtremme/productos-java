@@ -1,13 +1,8 @@
-/**
- * Clase Derivada (Subclase): ProductoElectronico
- * Hereda de la clase abstracta Producto e implementa comportamiento polimorfico
- * aplicando 16% de IVA mas 2% de tasa de reciclaje electronico.
- */
-public class ProductoElectronico extends Producto {
+public class Electronico extends Producto {
     private String marca;
     private int garantiaMeses;
 
-    public ProductoElectronico(String nombre, double precio, int stock, String marca, int garantiaMeses) {
+    public Electronico(String nombre, double precio, int stock, String marca, int garantiaMeses) {
         super(nombre, precio, stock);
         this.marca = marca;
         this.garantiaMeses = garantiaMeses;

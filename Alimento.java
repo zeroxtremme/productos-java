@@ -1,8 +1,3 @@
-/**
- * Clase Derivada (Subclase): Alimento
- * Nueva categoria que extiende Producto para demostrar escalabilidad polimorfica.
- * Los alimentos basicos estan exentos de IVA (tasa 0%).
- */
 public class Alimento extends Producto {
     private String fechaCaducidad;
     private boolean esPerecedero;
@@ -13,8 +8,8 @@ public class Alimento extends Producto {
         this.esPerecedero = esPerecedero;
     }
 
-    public String verificarFrescura() {
-        return esPerecedero ? "Requiere refrigeracion (Caduca: " + fechaCaducidad + ")"
+    public String verificarEstado() {
+        return esPerecedero ? "Refrigerado (Caduca: " + fechaCaducidad + ")"
                             : "No perecedero (Consumo pref: " + fechaCaducidad + ")";
     }
 
@@ -30,6 +25,6 @@ public class Alimento extends Producto {
 
     @Override
     public String obtenerDetallesEspecificos() {
-        return verificarFrescura();
+        return verificarEstado();
     }
 }
